@@ -62,7 +62,7 @@ pub struct PdfReaderApp {
 impl PdfReaderApp {
     fn load_cjk_font(ctx: &egui::Context) {
         // Multi-script font fallback chain
-        // Each entry: (name, [candidate paths]) — loaded in order as fallback
+        // Each entry: (name, [candidate paths]), loaded in order as fallback
         let font_candidates: &[(&str, &[&str])] = &[
             ("cjk", &[
                 // Windows CJK
@@ -1748,7 +1748,7 @@ impl eframe::App for PdfReaderApp {
                 let offset_y: f32 = page_sizes[..target].iter()
                     .map(|(_, h)| h * zoom + page_gap).sum();
                 self.scroll_offset.y = offset_y;
-                // Keep x offset — don't reset horizontal position
+                // Keep x offset, don't reset horizontal position
             }
 
             // Clear page rects for this frame

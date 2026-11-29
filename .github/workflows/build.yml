@@ -20,7 +20,7 @@ jobs:
         run: choco install llvm -y
 
       # mupdf 0.6.0 은 MSVC 에 없는 max_align_t 를 쓴다(Cargo.toml 주석). 소스를 먼저
-      # 받아 리포의 패치 스크립트로 고친 뒤 빌드한다 — 안 하면 컴파일에서 죽는다.
+      # 받아 리포의 패치 스크립트로 고친 뒤 빌드한다. 안 하면 컴파일에서 죽는다.
       - name: Fetch crates
         run: cargo fetch --target x86_64-pc-windows-msvc
 

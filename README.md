@@ -9,40 +9,40 @@ A fast, lightweight, portable PDF viewer built with Rust + [egui](https://github
 ## Features
 
 ### Viewing
-- **3 View Modes** — Single page, continuous scroll, dual page (side-by-side)
-- **Zoom** — Pinch-to-zoom, Ctrl+scroll, presets (50%–300%), Fit Width, Fit Page
-- **Cursor-centered zoom** — Zooms into where your mouse points
-- **Page rotation** — 90° clockwise / counterclockwise
-- **Fullscreen** — F11
-- **Dark / Light mode** — Ctrl+D
+- **3 View Modes**: Single page, continuous scroll, dual page (side-by-side)
+- **Zoom**: Pinch-to-zoom, Ctrl+scroll, presets (50%–300%), Fit Width, Fit Page
+- **Cursor-centered zoom**: Zooms into where your mouse points
+- **Page rotation**: 90° clockwise / counterclockwise
+- **Fullscreen**: F11
+- **Dark / Light mode**: Ctrl+D
 
 ### Navigation
-- **Page navigation** — Prev/Next, page number input, PageUp/Down, Home/End, Space
-- **Table of Contents** — Sidebar with collapsible outline
-- **Bookmarks** — Mark pages, persisted across sessions
-- **Search** — Ctrl+F, with highlighted results and F3/Shift+F3 navigation
-- **Go to Page** — Ctrl+G dialog
-- **PDF Links** — Click internal links to jump, external links open in browser
-- **Mouse back/forward buttons** — Navigate pages
-- **Last reading position** — Remembers where you left off per file
+- **Page navigation**: Prev/Next, page number input, PageUp/Down, Home/End, Space
+- **Table of Contents**: Sidebar with collapsible outline
+- **Bookmarks**: Mark pages, persisted across sessions
+- **Search**: Ctrl+F, with highlighted results and F3/Shift+F3 navigation
+- **Go to Page**: Ctrl+G dialog
+- **PDF Links**: Click internal links to jump, external links open in browser
+- **Mouse back/forward buttons**: Navigate pages
+- **Last reading position**: Remembers where you left off per file
 
 ### Editing
-- **Text selection** — Click and drag to select text in reading order, auto-copies to clipboard
-- **Extract Pages** — Ctrl+E, type "1, 3, 5-8" to extract pages in any order (duplicates and reverse ranges supported)
-- **Copy** — Ctrl+C, Ctrl+A (select all text on page)
+- **Text selection**: Click and drag to select text in reading order, auto-copies to clipboard
+- **Extract Pages**: Ctrl+E, type "1, 3, 5-8" to extract pages in any order (duplicates and reverse ranges supported)
+- **Copy**: Ctrl+C, Ctrl+A (select all text on page)
 
 ### Compatibility
-- **Password-protected PDFs** — Password dialog on open
-- **Scanned PDFs** — Image-based PDFs render correctly (MuPDF)
-- **Multi-language filenames** — Korean, Japanese, Chinese, Arabic, Thai, Hindi all display correctly
-- **Any PDF** — MuPDF handles complex layouts, embedded fonts, forms
+- **Password-protected PDFs**: Password dialog on open
+- **Scanned PDFs**: Image-based PDFs render correctly (MuPDF)
+- **Multi-language filenames**: Korean, Japanese, Chinese, Arabic, Thai, Hindi all display correctly
+- **Any PDF**: MuPDF handles complex layouts, embedded fonts, forms
 
 ### Portable
-- **Single .exe** — No install, no dependencies, no runtime
-- **Config next to exe** — Settings saved as `simple-pdf-reader-config.json` beside the exe
-- **Set as default** — File → "Set as Default PDF Viewer" (registers in Windows Settings)
-- **Right-click context menu** — Copy, Select All, Fit Width/Page, Properties
-- **Print** — Ctrl+P (opens system print dialog)
+- **Single .exe**: No install, no dependencies, no runtime
+- **Config next to exe**: Settings saved as `simple-pdf-reader-config.json` beside the exe
+- **Set as default**: File → "Set as Default PDF Viewer" (registers in Windows Settings)
+- **Right-click context menu**: Copy, Select All, Fit Width/Page, Properties
+- **Print**: Ctrl+P (opens system print dialog)
 
 ## Download
 
@@ -50,7 +50,7 @@ A fast, lightweight, portable PDF viewer built with Rust + [egui](https://github
 
 Windows 10 / 11. Portable. No install needed.
 
-> First run: Windows SmartScreen may warn — click "More info" → "Run anyway".
+> First run: Windows SmartScreen may warn, click "More info" → "Run anyway".
 
 ## Keyboard Shortcuts
 
@@ -145,11 +145,11 @@ src/
 ```
 
 **Key design decisions:**
-- **Trait abstraction** — `PdfBackend` trait allows swapping MuPDF for PDFium later
-- **Async rendering** — Worker thread renders pages, UI shows scaled fallback instantly
-- **Queue drain** — Multiple rapid zoom requests are collapsed to only render the latest
-- **Binary search visibility** — Only visible pages are processed (O(log n) instead of O(n))
-- **No debounce** — SumatraPDF approach: show old texture scaled, replace when ready
+- **Trait abstraction**: `PdfBackend` trait allows swapping MuPDF for PDFium later
+- **Async rendering**: Worker thread renders pages, UI shows scaled fallback instantly
+- **Queue drain**: Multiple rapid zoom requests are collapsed to only render the latest
+- **Binary search visibility**: Only visible pages are processed (O(log n) instead of O(n))
+- **No debounce**: SumatraPDF approach: show old texture scaled, replace when ready
 
 ## License
 
