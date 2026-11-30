@@ -1,6 +1,6 @@
 # Simple PDF Reader
 
-Portable PDF viewer for Windows, built with Rust, [egui](https://github.com/emilk/egui) and [MuPDF](https://mupdf.com/). Ships as a single 12 MB exe.
+Portable PDF viewer built with Rust, [egui](https://github.com/emilk/egui) and [MuPDF](https://mupdf.com/). It builds on Linux (X11/Wayland) and Windows; the Windows release is a single 12 MB exe.
 
 [![Download](https://img.shields.io/badge/Download-Windows%20exe-blue?style=for-the-badge)](https://github.com/bc1qwerty/simple-pdf-reader/releases/latest/download/SimplePDFReader.exe)
 
@@ -90,10 +90,9 @@ $env:LIBCLANG_PATH = "C:\Program Files\LLVM\lib"
 cargo build --release
 ```
 
-On Windows you can also run:
-```
-build-windows.bat
-```
+On Windows you can also run `build-windows.bat`, which checks for Rust and installs LLVM through winget if missing.
+
+With MSVC, mupdf 0.6.0 fails on `max_align_t`. `patch-mupdf-windows.ps1` patches the crate source in the cargo registry.
 
 Output: `target/release/SimplePDFReader.exe` (~12 MB)
 
